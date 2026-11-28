@@ -1,0 +1,39 @@
+# Fiesta de Bloques (Tetris)
+
+Tetris en Unity 2022.3.62f3, C#.
+
+- Repositorio: https://github.com/smallerdam-cpu/Tetris
+- Versión estable publicada: v4.0.0 en https://infra-red.itch.io/fiesta-de-bloques
+- Versión en desarrollo: v5.0.0
+
+## Abrir el proyecto
+
+1. Unity Hub > Add > selecciona la carpeta del proyecto.
+2. Unity 2022.3.62f3. La carpeta `Library/` se regenera sola al abrir.
+
+## Flujo de trabajo (PC trabajo <-> PC casa)
+
+- Cierra Unity completamente antes de `git pull` o `git push`.
+- Al terminar: `git add .`, `git commit -m "mensaje"`, `git push origin main`.
+- Al empezar en la otra PC: `git pull origin main`, luego abre Unity.
+- Nunca muevas archivos de `Assets/` desde el Explorador de Windows. Mueve siempre desde el Project de Unity, para que el `.meta` (GUID) se mueva con el archivo.
+
+## Historial de versiones
+
+### v5.0.1 - 2026-11-28 - [BUG FIX]
+
+- Reparación de referencias rotas de fondos en `SampleScene`.
+- Causa: 17 .png se movieron desde el Explorador de Windows a `Assets/texturas/fonfos de juego/fondo canvas/`, sin sus `.meta`. Unity perdió los GUIDs y los sprites quedaron en None.
+- Fix manual desde Unity: carpeta nueva `Assets/texturas/FondosV5/` creada desde el Project, 17 .png movidos arrastrando desde Unity, 17 `.meta` nuevos generados, sprites reasignados en el Inspector y escena verificada en Play.
+- Archivos: `Assets/Scenes/SampleScene.unity`, `Assets/texturas/FondosV5/` (17 .png + 17 .meta).
+- Commit hash: pendiente de llenar tras el commit.
+
+### v5.0.0 - en desarrollo
+
+- Versión en desarrollo con bugs de referencias de assets. Respaldo en commit `8c6be27` ("RESPALDO v5 - estado actual antes de reparar").
+
+### v4.0.0 - estable
+
+- Versión estable publicada en itch.io.
+- Tag `v4.0.0`, commit `21da9bd`.
+- Punto de retorno seguro: `git reset --hard v4.0.0`.
