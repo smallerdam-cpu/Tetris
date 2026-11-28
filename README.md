@@ -26,7 +26,7 @@ Tetris en Unity 2022.3.62f3, C#.
 - Causa: 17 .png se movieron desde el Explorador de Windows a `Assets/texturas/fonfos de juego/fondo canvas/`, sin sus `.meta`. Unity perdió los GUIDs y los sprites quedaron en None.
 - Fix manual desde Unity: carpeta nueva `Assets/texturas/FondosV5/` creada desde el Project, 17 .png movidos arrastrando desde Unity, 17 `.meta` nuevos generados, sprites reasignados en el Inspector y escena verificada en Play.
 - Archivos: `Assets/Scenes/SampleScene.unity`, `Assets/texturas/FondosV5/` (17 .png + 17 .meta).
-- Commit hash: pendiente de llenar tras el commit.
+- Commit hash: 6097be0
 
 ### v5.0.0 - en desarrollo
 
