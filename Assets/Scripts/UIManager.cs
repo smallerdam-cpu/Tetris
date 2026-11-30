@@ -22,6 +22,17 @@ public class UIManager : MonoBehaviour
     public GameObject settingsPanel; // Nuevo panel de ajustes
     public Toggle fullscreenToggle; // Preparado para la pantalla completa
 
+    // FIX v5.0.3: referencia guardada al Board al iniciar, cuando GamePanel
+    // todavía está activo. FindObjectOfType<Board>() solo encuentra objetos
+    // activos, y Board es hijo de GamePanel, así que buscarlo después de
+    // apagar el panel devolvía null y ClearBoard() nunca corría.
+    private Board cachedBoard;
+
+    void Awake()
+    {
+        cachedBoard = FindObjectOfType<Board>();
+    }
+
     void Start()
     {
         // Configurar slider de volumen
@@ -39,7 +50,7 @@ public class UIManager : MonoBehaviour
                 sfxVolumeSlider.value = AudioManager.Instance.sfxVolume;
             sfxVolumeSlider.onValueChanged.AddListener(OnSfxVolumeChanged);
         }
-        
+
                 //configurar toggle de pantalla
         if (fullscreenToggle != null)
         {
@@ -92,9 +103,10 @@ public class UIManager : MonoBehaviour
             menuStatsDisplay.UpdateStats();
         }
 
-        Board board = FindObjectOfType<Board>();
-        if (board != null) board.ClearBoard();
-        
+        // FIX v5.0.3: usar la referencia guardada, no buscar el Board
+        // después de apagar GamePanel (devolvería null).
+        if (cachedBoard != null) cachedBoard.ClearBoard();
+
         GameManager.Instance.ResumeGame();
 
         // NUEVO: Verificamos si la música de la intro sigue sonando
@@ -151,6 +163,12 @@ public class UIManager : MonoBehaviour
                 UpdateScore(0);
                 UpdateLevel(1);
 
+                // FIX v5.0.3: limpiar el tablero al iniciar la partida,
+                // antes de la cuenta regresiva. Así una partida nueva
+                // siempre empieza vacía, sin importar por qué camino
+                // se llegó al menú.
+                if (cachedBoard != null) cachedBoard.ClearBoard();
+
                 // Pausar el juego hasta que termine la cuenta regresiva
                 GameManager.Instance.PauseGame();
 
@@ -166,11 +184,11 @@ public class UIManager : MonoBehaviour
                             spawner.ResetSpawner(); // ¡Borramos la memoria vieja!
                             spawner.SpawnTetromino();
                         }
-                        
+
                         // Pausar música del menú
                         if (AudioManager.Instance != null)
                             AudioManager.Instance.PauseMenuMusic();
-                        
+
                         // Iniciar música de gameplay
                         if (GameplayMusicManager.Instance != null)
                         {
@@ -196,6 +214,9 @@ public class UIManager : MonoBehaviour
             ShowGame();
             UpdateScore(0);
             UpdateLevel(1);
+
+            // FIX v5.0.3: limpiar el tablero también en este camino.
+            if (cachedBoard != null) cachedBoard.ClearBoard();
         }
     }
 
@@ -206,7 +227,7 @@ public class UIManager : MonoBehaviour
             if (AudioManager.Instance != null) AudioManager.Instance.PlayResumeSound();
             GameManager.Instance.ResumeGame();
             if (pausePanel != null) pausePanel.SetActive(false);
-            
+
             // Ya no pausamos la música aquí
         }
         else
@@ -214,7 +235,7 @@ public class UIManager : MonoBehaviour
             if (AudioManager.Instance != null) AudioManager.Instance.PlayPauseSound();
             GameManager.Instance.PauseGame();
             if (pausePanel != null) pausePanel.SetActive(true);
-            
+
             // Ya no pausamos la música aquí
         }
     }
@@ -276,8 +297,8 @@ public class UIManager : MonoBehaviour
         GameManager.Instance.ResumeGame();
 
         // Limpiar tablero
-        Board board = FindObjectOfType<Board>();
-        if (board != null) board.ClearBoard();
+        // FIX v5.0.3: usar la referencia guardada.
+        if (cachedBoard != null) cachedBoard.ClearBoard();
 
         string savedName = GameManager.Instance.playerName;
 
@@ -292,7 +313,7 @@ public class UIManager : MonoBehaviour
                 UpdateLevel(1);
 
                 GameManager.Instance.PauseGame();
-                
+
                 // MUEVE ESTO AQUÍ: Detenemos el menú justo antes del 3, 2, 1.
                 if (AudioManager.Instance != null)
                     AudioManager.Instance.StopMusic();
@@ -309,9 +330,9 @@ public class UIManager : MonoBehaviour
                             spawner.ResetSpawner(); // ¡Borramos la memoria vieja!
                             spawner.SpawnTetromino();
                         }
-                        
+
                         // Quita el StopMusic() de aquí adentro, ya lo pusimos arriba.
-                        
+
                         // Iniciar música de gameplay
                         if (GameplayMusicManager.Instance != null)
                         {
@@ -349,14 +370,15 @@ public class UIManager : MonoBehaviour
             GameplayMusicManager.Instance.StopMusic();
 
         if (pausePanel != null) pausePanel.SetActive(false);
-        
+
         // Limpiamos el tablero ANTES de reanudar el tiempo del juego
-        Board board = FindObjectOfType<Board>();
-        if (board != null) board.ClearBoard();
-        
+        // FIX v5.0.3: usar la referencia guardada, no buscar el Board
+        // después de apagar GamePanel (devolvería null).
+        if (cachedBoard != null) cachedBoard.ClearBoard();
+
         GameManager.Instance.ResumeGame(); 
         GameManager.Instance.playerName = "";
-        
+
         if (loadingScreen != null)
         {
             loadingScreen.StartLoading(() => { ShowMenu(); });
@@ -371,13 +393,13 @@ public class UIManager : MonoBehaviour
     public bool IsGameActive()
     {
         if (gamePanel == null) return false;
-        
+
         bool menuActive = menuPanel != null && menuPanel.activeSelf;
         bool pauseActive = pausePanel != null && pausePanel.activeSelf;
         bool gameOverActive = gameOverPanel != null && gameOverPanel.activeSelf;
         bool loadingActive = loadingScreen != null && loadingScreen.gameObject.activeSelf;
         bool countdownActive = countdownScreen != null && countdownScreen.gameObject.activeSelf;
-        
+
         return gamePanel.activeSelf && !menuActive && !pauseActive && !gameOverActive && !loadingActive && !countdownActive;
     }
 
@@ -396,7 +418,7 @@ public void CloseSettings()
 public void OnFullscreenToggle(bool isFullscreen)
     {
         Screen.fullScreen = isFullscreen;
-        
+
         if (AudioManager.Instance != null) 
             AudioManager.Instance.PlayButtonSound();
     }
