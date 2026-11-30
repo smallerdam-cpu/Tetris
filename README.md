@@ -20,11 +20,22 @@ Tetris en Unity 2022.3.62f3, C#.
 
 ## Historial de versiones
 
-### v5.0.1 - 2026-11-28 - [BUG FIX]
+### v5.0.3 - 2026-11-30 - [BUG FIX]
+
+- Salir a menú principal desde pausa no reiniciaba la partida: al volver a entrar, el tablero traía la pila vieja, con puntos y nivel en 0 y 1.
+- Causa: `Board` es hijo de `GamePanel`. `ShowMenu()` apagaba `gamePanel` antes de buscar el tablero con `FindObjectOfType<Board>()`, que solo encuentra objetos activos, así que `ClearBoard()` nunca corría. `OnPlayButton()` tampoco limpiaba el tablero.
+- Fix: en `UIManager.cs` se guarda la referencia al `Board` en `Awake()`, cuando `GamePanel` todavía está activo, y se usa esa referencia en `ShowMenu()`, `OnRestartButton()` y `OnPauseMenuButton()`. `OnPlayButton()` ahora limpia el tablero antes de la cuenta regresiva.
+- Archivos: `Assets/Scripts/UIManager.cs`.
+- Commit hash: pendiente de llenar tras el commit.
+
+### v5.0.2 - 2026-11-28 - [BUG FIX]
 
 - Se agregaron 37 `.meta` faltantes que el `.gitignore` anterior ignoraba: 16 `.wav.meta` de Audio, 1 `.prefab.meta` de controles, 4 `.png.meta` de Bonus, 12 `.png.meta` de Fondos de tableros y 4 `.png.meta` de icono. Sin ellos, en otra PC Unity regeneraba GUIDs nuevos.
 - Archivos: 37 `.meta` nuevos.
 - Commit hash: 5ba6f83
+
+### v5.0.1 - 2026-11-28 - [BUG FIX]
+
 - Reparación de referencias rotas de fondos en `SampleScene`.
 - Causa: 17 .png se movieron desde el Explorador de Windows a `Assets/texturas/fonfos de juego/fondo canvas/`, sin sus `.meta`. Unity perdió los GUIDs y los sprites quedaron en None.
 - Fix manual desde Unity: carpeta nueva `Assets/texturas/FondosV5/` creada desde el Project, 17 .png movidos arrastrando desde Unity, 17 `.meta` nuevos generados, sprites reasignados en el Inspector y escena verificada en Play.
