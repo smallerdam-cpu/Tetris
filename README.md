@@ -26,7 +26,7 @@ Tetris en Unity 2022.3.62f3, C#.
 - Causa: `Board` es hijo de `GamePanel`. `ShowMenu()` apagaba `gamePanel` antes de buscar el tablero con `FindObjectOfType<Board>()`, que solo encuentra objetos activos, así que `ClearBoard()` nunca corría. `OnPlayButton()` tampoco limpiaba el tablero.
 - Fix: en `UIManager.cs` se guarda la referencia al `Board` en `Awake()`, cuando `GamePanel` todavía está activo, y se usa esa referencia en `ShowMenu()`, `OnRestartButton()` y `OnPauseMenuButton()`. `OnPlayButton()` ahora limpia el tablero antes de la cuenta regresiva.
 - Archivos: `Assets/Scripts/UIManager.cs`.
-- Commit hash: pendiente de llenar tras el commit.
+- Commit hash: <el hash que te dio git log --oneline -1>
 
 ### v5.0.2 - 2026-11-28 - [BUG FIX]
 
