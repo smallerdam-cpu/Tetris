@@ -20,6 +20,14 @@ Tetris en Unity 2022.3.62f3, C#.
 
 ## Historial de versiones
 
+### v5.0.4 - 2026-11-30 - [MEJORA]
+
+- Salón de la Fama local (top 3): en el menú principal se muestra una tabla con los 3 mejores puntajes, con nombre, puntaje y nivel de cada partida. En el juego se muestra el primer lugar a superar.
+- Empieza vacío, sin nombres sembrados: se llena solo cuando alguien termina una partida. El récord en juego queda fijo al iniciar con el primer lugar de ese momento, y si el jugador lo supera, el texto cambia en vivo a "¡Nuevo récord!".
+- Guardado local por PC con PlayerPrefs. Nuevo script `Assets/Scripts/HallOfFame.cs` (clase static, no va en la Hierarchy, la usa `UIManager`).
+- Archivos: `Assets/Scripts/HallOfFame.cs`, `Assets/Scripts/UIManager.cs`, `Assets/Scenes/SampleScene.unity`.
+- Commit hash: 542308c
+
 ### v5.0.3 - 2026-11-30 - [BUG FIX]
 
 - Salir a menú principal desde pausa no reiniciaba la partida: al volver a entrar, el tablero traía la pila vieja, con puntos y nivel en 0 y 1.
