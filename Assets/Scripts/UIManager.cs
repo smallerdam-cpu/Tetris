@@ -22,11 +22,21 @@ public class UIManager : MonoBehaviour
     public GameObject settingsPanel; // Nuevo panel de ajustes
     public Toggle fullscreenToggle; // Preparado para la pantalla completa
 
+    // v5.0.4 - Salón de la Fama: 3 textos del top 3 en el menú y
+    // 1 texto del récord a superar en el juego. Se asignan en el Inspector.
+    public TMP_Text[] hallOfFameTexts; // Tamaño 3
+    public TMP_Text recordText; // Texto en GamePanel
+
     // FIX v5.0.3: referencia guardada al Board al iniciar, cuando GamePanel
     // todavía está activo. FindObjectOfType<Board>() solo encuentra objetos
     // activos, y Board es hijo de GamePanel, así que buscarlo después de
     // apagar el panel devolvía null y ClearBoard() nunca corría.
     private Board cachedBoard;
+
+    // v5.0.4 - Récord a superar en la partida actual.
+    private int recordToBeat;
+    private string recordName;
+    private bool recordBeaten;
 
     void Awake()
     {
@@ -102,6 +112,9 @@ public class UIManager : MonoBehaviour
         {
             menuStatsDisplay.UpdateStats();
         }
+
+        // v5.0.4: actualizar la tabla del Salón de la Fama en el menú.
+        UpdateHallOfFameDisplay();
 
         // FIX v5.0.3: usar la referencia guardada, no buscar el Board
         // después de apagar GamePanel (devolvería null).
@@ -252,11 +265,33 @@ public class UIManager : MonoBehaviour
         if (gamePanel != null) gamePanel.SetActive(true);
         if (pausePanel != null) pausePanel.SetActive(false);
         if (playerNameText != null) playerNameText.text = GameManager.Instance.playerName;
+
+        // v5.0.4: fijar el récord a superar en esta partida.
+        recordBeaten = false;
+        HallOfFame.Entry? first = HallOfFame.GetFirst();
+        if (first.HasValue)
+        {
+            recordToBeat = first.Value.score;
+            recordName = first.Value.playerName;
+        }
+        else
+        {
+            recordToBeat = 0;
+            recordName = "";
+        }
+        UpdateRecordText();
     }
 
     public void UpdateScore(int score)
     {
         if (scoreText != null) scoreText.text = score.ToString();
+
+        // v5.0.4: si el jugador pasa el récord, el texto cambia en vivo.
+        if (!recordBeaten && recordToBeat > 0 && score > recordToBeat)
+        {
+            recordBeaten = true;
+            UpdateRecordText();
+        }
     }
 
     public void UpdateLevel(int level)
@@ -264,9 +299,54 @@ public class UIManager : MonoBehaviour
         if (levelText != null) levelText.text = level.ToString();
     }
 
+    // v5.0.4 - Salón de la Fama: llena los 3 textos del menú.
+    // Si todavía no hay nadie, muestra "Sin jugador".
+    public void UpdateHallOfFameDisplay()
+    {
+        if (hallOfFameTexts == null) return;
+
+        System.Collections.Generic.List<HallOfFame.Entry> top = HallOfFame.GetTop();
+
+        for (int i = 0; i < hallOfFameTexts.Length && i < HallOfFame.MaxEntries; i++)
+        {
+            if (hallOfFameTexts[i] == null) continue;
+
+            if (i < top.Count)
+            {
+                hallOfFameTexts[i].text = (i + 1) + ". " + top[i].playerName + " - " + top[i].score + " pts - Nv " + top[i].level;
+            }
+            else
+            {
+                hallOfFameTexts[i].text = (i + 1) + ". --- Sin jugador ---";
+            }
+        }
+    }
+
+    // v5.0.4 - Texto del récord a superar en el juego.
+    public void UpdateRecordText()
+    {
+        if (recordText == null) return;
+
+        if (recordBeaten)
+        {
+            recordText.text = "¡Nuevo récord!";
+        }
+        else if (recordToBeat > 0)
+        {
+            recordText.text = "Récord a superar: " + recordName + " - " + recordToBeat + " pts";
+        }
+        else
+        {
+            recordText.text = "---";
+        }
+    }
+
     // GAME OVER
     public void ShowGameOver()
     {
+        // v5.0.4: guardar el puntaje final en el Salón de la Fama.
+        HallOfFame.AddScore(GameManager.Instance.playerName, GameManager.Instance.score, GameManager.Instance.level);
+
         if (gameOverPanel != null) gameOverPanel.SetActive(true);
         if (finalScoreText != null) finalScoreText.text = GameManager.Instance.score.ToString();
 
