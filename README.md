@@ -20,6 +20,14 @@ Tetris en Unity 2022.3.62f3, C#.
 
 ## Historial de versiones
 
+### v5.0.5 - 2026-12-06 - [BUG FIX]
+
+- El tablero no se veía en juego: el `Image` de `Fondo` (1920 x 1080) en `GamePanel`, con el `Canvas` en Screen Space - Overlay, tapaba las piezas del mundo.
+- Fix: `Fondo` se borró de `GamePanel`. `Board`, `BoardBackground` y `Border` se sacaron de `GamePanel` a la raíz de la escena, como en v4. Nuevo `GameBackground` en la raíz, con `SpriteRenderer` (sprite `fondo juego1`, `Order in Layer -10`, posición `(5, 10, -2)`, escala `3, 3, 1`).
+- Posiciones finales: `Main Camera (5, 10, -10)`, `Board (0, 0, 0)`, `BoardBackground (5, 10, 0.44)`, `Border (5, 10, -1)`, `Spawner (4, 19, 0)`. El `Canvas` quedó en Screen Space - Overlay.
+- Archivos: `Assets/Scenes/SampleScene.unity`.
+- Commit hash: a7becad
+
 ### v5.0.4 - 2026-11-30 - [MEJORA]
 
 - Salón de la Fama local (top 3): en el menú principal se muestra una tabla con los 3 mejores puntajes, con nombre, puntaje y nivel de cada partida. En el juego se muestra el primer lugar a superar.
