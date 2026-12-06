@@ -141,7 +141,7 @@ PlayerSettings:
   loadStoreDebugModeEnabled: 0
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
-  bundleVersion: 4.0.0
+  bundleVersion: 5.0.0
   preloadedAssets: []
   metroInputSource: 0
   wsaTransparentSwapchain: 0
@@ -291,7 +291,7 @@ PlayerSettings:
   - m_BuildTarget: 
     m_Icons:
     - serializedVersion: 2
-      m_Icon: {fileID: 2800000, guid: dbfa8432b68eceb498cd02b082648d0b, type: 3}
+      m_Icon: {fileID: 2800000, guid: 10577ac7bef96ac47bb9eaf3a189243f, type: 3}
       m_Width: 128
       m_Height: 128
       m_Kind: 0
@@ -799,7 +799,8 @@ PlayerSettings:
   webGLMemoryGeometricGrowthStep: 0.2
   webGLMemoryGeometricGrowthCap: 96
   webGLPowerPreference: 2
-  scriptingDefineSymbols: {}
+  scriptingDefineSymbols:
+    Server: GameBackground
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend: {}
