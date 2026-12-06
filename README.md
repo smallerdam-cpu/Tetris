@@ -20,6 +20,14 @@ Tetris en Unity 2022.3.62f3, C#.
 
 ## Historial de versiones
 
+### v5.0.6 - 2026-12-06 - [MEJORA]
+
+- Fondo que pulsa al ritmo de la música, como ambiente, en vez de cambiar solo al romper líneas.
+- Nuevo script `Assets/Scripts/BackgroundMusicPulse.cs` (MonoBehaviour, va en `GameBackground`). Lee el `AudioSource` de `GameplayMusicManager`, mide los graves con `GetSpectrumData` y con cada golpe cambia el tinte del `GameBackground` entre 5 colores claros, con pulso de brillo. Sin música, el fondo vuelve a blanco.
+- `ThemeManager` ya no toca el fondo: su campo `Background Renderer` quedó en `None`, así no se pelea con el pulso. `ThemeManager` sigue cambiando solo los sprites de los bloques cada 4 líneas.
+- Archivos: `Assets/Scripts/BackgroundMusicPulse.cs`, `Assets/Scripts/BackgroundMusicPulse.cs.meta`, `Assets/Scripts/ThemeManager.cs`, `Assets/Scenes/SampleScene.unity`.
+- Commit hash: 03c1942
+
 ### v5.0.5 - 2026-12-06 - [BUG FIX]
 
 - El tablero no se veía en juego: el `Image` de `Fondo` (1920 x 1080) en `GamePanel`, con el `Canvas` en Screen Space - Overlay, tapaba las piezas del mundo.
