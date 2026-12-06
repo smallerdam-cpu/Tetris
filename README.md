@@ -20,6 +20,14 @@ Tetris en Unity 2022.3.62f3, C#.
 
 ## Historial de versiones
 
+### v5.0.7 - 2026-12-06 - [MEJORA]
+
+- Nueva canción `Mi Peor Enemigo.wav` en `Assets/Audio/Musicas V1/Sountrack. efectos, etc/Sountrack Fiesta de bloques/`.
+- Nuevo icono `IconoV5.jpeg` en `Assets/texturas/`.
+- Mejoras en la escena y en la configuración del proyecto (`ProjectSettings.asset`).
+- Archivos: `Assets/Scenes/SampleScene.unity`, `ProjectSettings/ProjectSettings.asset`, `Assets/Audio/Musicas V1/Sountrack. efectos, etc/Sountrack Fiesta de bloques/Mi Peor Enemigo.wav`, `Assets/texturas/IconoV5.jpeg`.
+- Commit hash: 8cadc24
+
 ### v5.0.6 - 2026-12-06 - [MEJORA]
 
 - Fondo que pulsa al ritmo de la música, como ambiente, en vez de cambiar solo al romper líneas.
