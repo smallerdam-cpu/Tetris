@@ -1509,6 +1509,12 @@ MonoBehaviour:
     - {fileID: 21300000, guid: fdfff86bffce94c48b1a6ea45a5083d8, type: 3}
     - {fileID: 21300000, guid: fdfff86bffce94c48b1a6ea45a5083d8, type: 3}
     - {fileID: 21300000, guid: fdfff86bffce94c48b1a6ea45a5083d8, type: 3}
+  backgroundRenderer: {fileID: 837099337}
+  backgroundColors:
+  - {r: 0.1267755, g: 1, b: 0, a: 0}
+  - {r: 0.9520495, g: 0.990566, b: 0.042052314, a: 0}
+  - {r: 0.99215686, g: 0.043137245, b: 0.7903602, a: 0}
+  - {r: 0.99215686, g: 0.39157698, b: 0.043137245, a: 0}
 --- !u!4 &323021986
 Transform:
   m_ObjectHideFlags: 0
@@ -5135,7 +5141,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: -10
-  m_Sprite: {fileID: 21300000, guid: dafce549d623f8e488eda053d77f0325, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6829d6104b0dd4f488105b30ee169efb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

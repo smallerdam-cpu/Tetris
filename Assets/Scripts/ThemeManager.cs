@@ -15,6 +15,11 @@ public class ThemeManager : MonoBehaviour
     public Theme[] themes;
     private int currentThemeIndex = 0;
 
+    [Header("Fondo del juego")]
+    public SpriteRenderer backgroundRenderer; // Arrastra aquí GameBackground
+    public Color[] backgroundColors; // Colores de tinte del fondo, uno por tema
+    private int currentBackgroundColorIndex = 0;
+
     void Awake()
     {
         if (Instance == null)
@@ -28,6 +33,20 @@ public class ThemeManager : MonoBehaviour
 
         // Cargar tema guardado
         currentThemeIndex = PlayerPrefs.GetInt("CurrentTheme", 0);
+
+        // Colores por defecto si no hay ninguno asignado en el Inspector
+        // Son claros para que la imagen del fondo se siga viendo
+        if (backgroundColors == null || backgroundColors.Length == 0)
+        {
+            backgroundColors = new Color[]
+            {
+                Color.white,
+                new Color(0.6f, 0.8f, 1f),   // Azul claro
+                new Color(1f, 0.6f, 0.8f),   // Rosa claro
+                new Color(1f, 0.9f, 0.6f),   // Amarillo claro
+                new Color(0.6f, 1f, 0.7f)    // Verde claro
+            };
+        }
     }
 
     void Start()
@@ -69,6 +88,21 @@ public class ThemeManager : MonoBehaviour
         {
             tetromino.UpdateSprite(currentTheme.blockSprites);
         }
+
+        // Cambiar también el color del fondo, junto con el tema
+        ChangeBackgroundColor();
+    }
+
+    public void ChangeBackgroundColor()
+    {
+        if (backgroundRenderer == null) return;
+        if (backgroundColors == null || backgroundColors.Length == 0) return;
+
+        currentBackgroundColorIndex++;
+        if (currentBackgroundColorIndex >= backgroundColors.Length)
+            currentBackgroundColorIndex = 0;
+
+        backgroundRenderer.color = backgroundColors[currentBackgroundColorIndex];
     }
 
     public Sprite[] GetCurrentBlockSprites()
